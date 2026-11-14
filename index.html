@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Círculo Oveja Negra · Price Action Experience</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--bg:#0A0A0C;--card:#141418;--line:#2A2A31;--y:#F8BA00;--w:#F7F5EE;--g:#A1A1AA;--green:#22C55E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--w);font-family:"Montserrat",system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:28px 16px 60px}
+.top{text-align:center}
+.logo{width:110px;height:110px;border-radius:50%;box-shadow:0 0 50px rgba(248,186,0,.25)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-top:18px}
+h1{font-size:34px;font-weight:900;line-height:1.1;margin-top:10px;text-transform:uppercase}
+h1 span{color:var(--y)}
+.sub{color:var(--g);font-weight:600;margin-top:10px;font-size:16px}
+.timer{margin:22px auto 0;display:inline-flex;gap:10px;align-items:center;background:#1A1508;border:1px solid var(--y);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px}
+.timer b{color:var(--y);font-variant-numeric:tabular-nums}
+h2{font-size:20px;font-weight:900;text-transform:uppercase;margin:34px 0 14px}
+h2 span{color:var(--y)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.item{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.ico{font-size:24px;line-height:1.2;flex:none}
+.item .t{flex:1}
+.item b{display:block;font-size:16px;font-weight:800}
+.item small{display:block;color:var(--g);font-size:14px;font-weight:600;margin-top:2px}
+.val{font-weight:900;font-size:15px;white-space:nowrap;color:var(--w)}
+.val.gr{color:var(--green)}
+.bono{background:linear-gradient(90deg,rgba(248,186,0,.10),transparent)}
+.sum{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-weight:700}
+.row .strike{text-decoration:line-through;color:var(--g)}
+.row.big{border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.row.big span:first-child{font-weight:900;text-transform:uppercase;font-size:15px}
+.price{font-size:40px;font-weight:900;color:var(--y);line-height:1}
+.opts{display:grid;gap:14px;margin-top:26px}
+.btn{display:block;text-decoration:none;text-align:center;border-radius:18px;padding:20px 18px;font-weight:900;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--y);color:#111}
+.btn.alt{background:transparent;color:var(--w);border:2px solid var(--y)}
+.btn .l1{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.btn .l2{display:block;font-size:30px;line-height:1.15;margin-top:4px}
+.btn .l3{display:block;font-size:13px;font-weight:700;margin-top:4px;opacity:.8}
+.btn.off{pointer-events:none;opacity:.35}
+.safe{text-align:center;color:var(--g);font-size:13px;font-weight:600;margin-top:14px}
+.next{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.next ol{padding-left:20px;color:var(--g);font-weight:600;font-size:14px}
+.next li{margin-top:6px}
+.next li b{color:var(--w)}
+.ended{display:none;margin-top:26px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-weight:700}
+@media (max-width:430px){h1{font-size:28px}.val{white-space:normal;text-align:right;max-width:96px;font-size:14px}.price{font-size:34px}.timer{font-size:12px;padding:9px 12px}}
+.legal{color:#6B6B73;font-size:12px;font-weight:600;text-align:center;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <img class="logo" src="img/logo-oveja.png" alt="Círculo Oveja Negra">
+    <div class="kicker">Price Action Experience · Miami · 14/11</div>
+    <h1>Círculo <span>Oveja Negra</span></h1>
+    <p class="sub">Solo para quienes estuvieron hoy en el evento, en la sala o por Zoom.</p>
+    <div class="timer" id="timer">⏳ Este precio vale hasta las 23:59 de hoy · <b id="cd">--:--:--</b></div>
+  </div>
+
+  <h2>Todo lo que <span>te llevás</span></h2>
+  <div class="list">
+    <div class="item"><div class="ico">📈</div><div class="t"><b>Programa de formación con clases en vivo · 6 meses</b><small>3 clases por semana con el mercado abierto: lunes, miércoles y viernes.</small></div><div class="val">USD 3.997</div></div>
+    <div class="item"><div class="ico">🤝</div><div class="t"><b>Acompañamiento real conmigo</b><small>Tus dudas, tus operaciones, tu caso. No estás solo cuando el mercado se mueve.</small></div><div class="val">incluido</div></div>
+    <div class="item"><div class="ico">🎓</div><div class="t"><b>Clases de formación</b><small>El Método Oveja Negra completo en Skool: análisis, ejecución, acciones y ETFs, gestión.</small></div><div class="val">incluido</div></div>
+    <div class="item"><div class="ico">👥</div><div class="t"><b>Mentorías grupales</b><small>Sesiones nocturnas: Asistencia básica, Empresaurias y Asistencia avanzada un sábado por medio.</small></div><div class="val">incluido</div></div>
+    <div class="item"><div class="ico">📚</div><div class="t"><b>Mentalidad apalancada</b><small>Mientras te LEO: los libros que cambian tu forma de pensar el dinero.</small></div><div class="val">incluido</div></div>
+    <div class="item"><div class="ico">🔒</div><div class="t"><b>Grupos privados</b><small>La comunidad en Skool y en WhatsApp, y el Black Room mensual.</small></div><div class="val">incluido</div></div>
+  </div>
+
+  <h2>Tus regalos <span>de hoy</span></h2>
+  <div class="list">
+    <div class="item bono"><div class="ico">⚡</div><div class="t"><b>Bono de acción rápida</b><small>Solo para los asistentes al evento.</small></div><div class="val gr">− USD 1.000</div></div>
+    <div class="item bono"><div class="ico">📅</div><div class="t"><b>El 7.º mes gratis</b><small>7 meses de formación en vez de 6.</small></div><div class="val gr">USD 666 gratis</div></div>
+    <div class="item bono"><div class="ico">📊</div><div class="t"><b>WallyCharts · 3 meses</b><small>Mi app completa (USD 47 por mes): subís tu gráfico y Wally te lo explica, biblioteca de velas, entrenamiento diario, bitácora y emociones.</small></div><div class="val gr">USD 141 gratis</div></div>
+    <div class="item bono"><div class="ico">💳</div><div class="t"><b>Pagalo en 3 cuotas</b><small>Mismo precio, sin recargo.</small></div><div class="val gr">3 × USD 999</div></div>
+  </div>
+
+  <div class="sum">
+    <div class="row"><span>Valor total</span><span class="strike">USD 4.804</span></div>
+    <div class="row"><span>Lo que te regalo hoy</span><span style="color:var(--green)">USD 1.807</span></div>
+    <div class="row big"><span>Hoy pagás</span><span class="price">3 × USD 999</span></div>
+    <div class="row"><span>o en un solo pago</span><span>USD 2.997</span></div>
+  </div>
+
+  <div class="opts" id="opts">
+    <a class="btn main" id="pago3" href="#" target="_top" rel="noopener"><span class="l1">En 3 cuotas</span><span class="l2">3 × USD 999</span><span class="l3">Mismo precio, sin recargo · entrás hoy con todos los regalos</span></a>
+    <a class="btn alt" id="pago1" href="#" target="_top" rel="noopener"><span class="l1">Un solo pago</span><span class="l2">USD 2.997</span><span class="l3">Entrás hoy con todos los regalos</span></a>
+  </div>
+  <p class="safe">🔒 Pago seguro con Stripe.</p>
+  <div class="ended" id="ended">Este precio era solo para el día del evento y ya terminó.<br>Escribile al equipo de Leo por WhatsApp.</div>
+
+  <div class="next">
+    <b>Después de pagar</b>
+    <ol>
+      <li>Te llega la confirmación de Stripe a tu correo.</li>
+      <li><b>El equipo de Leo te escribe por WhatsApp</b> para sumarte a Skool, a la comunidad y activar WallyCharts.</li>
+    </ol>
+  </div>
+
+  <p class="legal">Contenido educativo. No es una recomendación de inversión. Los resultados de cada alumno son individuales y no son una promesa.<br>Wall Street con Leo · Digital Leaders Lab LLC</p>
+</div>
+
+<script>
+  // Links de Stripe (Payment Links). Se completan con los que manda Leo.
+  var LINK_CONTADO = 'https://buy.stripe.com/cNi6oJbln6i02hZgCZ6kg0j';
+  var LINK_CUOTAS  = 'https://buy.stripe.com/7sY4gB4WZ21K8GncmJ6kg0k';
+  // Fin de la oferta: sábado 14/11/2026, 23:59:59, hora de Miami (EST, UTC−5)
+  var FIN = new Date('2026-11-14T23:59:59-05:00').getTime();
+
+  var b1 = document.getElementById('pago1'), b3 = document.getElementById('pago3');
+  if (LINK_CONTADO) b1.href = LINK_CONTADO; else b1.classList.add('off');
+  if (LINK_CUOTAS)  b3.href = LINK_CUOTAS;  else b3.classList.add('off');
+
+  function tick(){
+    var r = FIN - Date.now();
+    if (r <= 0){
+      document.getElementById('opts').style.display = 'none';
+      document.getElementById('timer').style.display = 'none';
+      document.getElementById('ended').style.display = 'block';
+      return;
+    }
+    var h = Math.floor(r/3600000), m = Math.floor(r%3600000/60000), s = Math.floor(r%60000/1000);
+    document.getElementById('cd').textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    setTimeout(tick, 1000);
+  }
+  tick();
+</script>
+</body>
+</html>
