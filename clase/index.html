@@ -63,8 +63,8 @@ h2 span{color:var(--y)}
     <img class="logo" src="../img/logo-oveja.png" alt="Círculo Oveja Negra">
     <div class="kicker">Clase en vivo del Mastery · 10/12</div>
     <h1>Círculo <span>Oveja Negra</span></h1>
-    <p class="sub">Solo para los alumnos del Mastery que estuvieron hoy en la clase.</p>
-    <div class="timer" id="timer">⏳ Vale hasta las 23:59 de hoy (NY) · <b id="cd">--:--:--</b></div>
+    <p class="sub">Solo para los alumnos del Mastery.</p>
+    <div class="timer" id="timer">⏳ Vale solo hasta hoy a las 8:00 PM (NY) · <b id="cd">--:--:--</b></div>
   </div>
 
   <h2>Todo lo que <span>te llevás</span></h2>
@@ -79,7 +79,7 @@ h2 span{color:var(--y)}
 
   <h2>Tus regalos <span>de hoy</span></h2>
   <div class="list">
-    <div class="item bono"><div class="ico">⚡</div><div class="t"><b>Bono de acción rápida</b><small>Solo para los que estuvieron en la clase de hoy.</small></div><div class="val gr">− USD 1.000</div></div>
+    <div class="item bono"><div class="ico">⚡</div><div class="t"><b>Bono de acción rápida</b><small>Solo para los alumnos del Mastery.</small></div><div class="val gr">− USD 1.000</div></div>
     <div class="item bono"><div class="ico">📅</div><div class="t"><b>El 7.º mes gratis</b><small>7 meses de formación en vez de 6.</small></div><div class="val gr">USD 666 gratis</div></div>
     <div class="item bono"><div class="ico">📊</div><div class="t"><b>WallyCharts · 3 meses</b><small>Mi app completa: subís tu gráfico y Wally te lo explica, biblioteca de velas, entrenamiento diario, bitácora y emociones.</small></div><div class="val gr">gratis</div></div>
     <div class="item bono"><div class="ico">💳</div><div class="t"><b>Pagalo en 3 cuotas</b><small>Mismo precio, sin recargo.</small></div><div class="val gr">3 × USD 999</div></div>
@@ -114,8 +114,8 @@ h2 span{color:var(--y)}
   // Links de Stripe (Payment Links). Se completan con los que manda Leo.
   var LINK_CONTADO = 'https://buy.stripe.com/cNi6oJbln6i02hZgCZ6kg0j';
   var LINK_CUOTAS  = 'https://buy.stripe.com/7sY4gB4WZ21K8GncmJ6kg0k';
-  // Fin de la oferta: jueves 10/12/2026, 23:59:59, hora de Nueva York (EST, UTC−5)
-  var FIN = new Date('2026-12-10T23:59:59-05:00').getTime();
+  // Fin de la oferta (extendida por Leo): viernes 11/12/2026, 20:00, hora de Nueva York (EST, UTC−5)
+  var FIN = new Date('2026-12-11T20:00:00-05:00').getTime();
 
   var b1 = document.getElementById('pago1'), b3 = document.getElementById('pago3');
   if (LINK_CONTADO) b1.href = LINK_CONTADO; else b1.classList.add('off');
